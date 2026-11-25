@@ -729,5 +729,46 @@ body.k-abon .f-media .for-abon{display:block}
 })();
 
 </script>
+<dialog id="paybox" aria-labelledby="pb-t">
+  <button type="button" class="pb-x" aria-label="Закрыть">×</button>
+  <h3 id="pb-t">Оформим покупку</h3>
+  <p class="pb-plan"></p>
+  <p>Напишите Ольге — в ответ придёт ссылка на оплату. Доступ к курсу откроется сразу после оплаты.</p>
+  <div class="pb-acts">
+    <a class="pb-mail" href="#">Написать на почту</a>
+    <a class="pb-tel" href="tel:+79153743145">Позвонить</a>
+  </div>
+  <p class="pb-note">oanninskaya@gmail.com · +7 915 374-31-45</p>
+</dialog>
+<style>
+#paybox{border:0;border-radius:var(--r);padding:32px 28px 24px;max-width:420px;width:calc(100% - 32px);background:var(--white);color:var(--ink);font-family:var(--font);box-shadow:0 24px 60px rgba(29,56,50,.25)}
+#paybox::backdrop{background:rgba(29,56,50,.45)}
+#paybox h3{font-family:var(--serif);font-style:italic;font-weight:600;font-size:2rem;line-height:1;color:var(--deep);margin:0 0 10px}
+#paybox p{margin:0 0 12px;line-height:1.5}
+#paybox .pb-plan{font-weight:600}
+#paybox .pb-acts{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
+#paybox .pb-acts a{flex:1 1 150px;min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:999px;font-weight:600;text-decoration:none}
+#paybox .pb-mail{background:var(--deep);color:#fff}
+#paybox .pb-tel{border:1.5px solid var(--deep);color:var(--deep)}
+#paybox .pb-note{font-size:var(--step-small);opacity:.7;margin:0}
+#paybox .pb-x{position:absolute;top:10px;right:12px;width:44px;height:44px;border:0;background:none;font-size:28px;color:var(--ink);cursor:pointer}
+</style>
+<script>
+(function(){
+  var plans={'pay-kurs':'Курс «Философия тела» — 9 990 ₽','pay-kurs-parts':'Курс «Философия тела» — в рассрочку',
+    'pay-abon':'Абонемент «База знаний» — 2 990 ₽ в месяц','pay-vip':'«Лично с Ольгой» — 99 990 ₽','pay-vip-parts':'«Лично с Ольгой» — оплата частями'};
+  var d=document.getElementById('paybox');if(!d||!d.showModal)return;
+  d.querySelector('.pb-x').addEventListener('click',function(){d.close();});
+  d.addEventListener('click',function(e){if(e.target===d)d.close();});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#pay-"]');if(!a)return;
+    var k=a.getAttribute('href').slice(1),p=plans[k];if(!p)return;
+    e.preventDefault();
+    d.querySelector('.pb-plan').textContent=p;
+    d.querySelector('.pb-mail').href='mailto:oanninskaya@gmail.com?subject='+encodeURIComponent('Покупка: '+p)+'&body='+encodeURIComponent('Здравствуйте, Ольга! Хочу купить: '+p+'.\nМоё имя: \nТелефон: ');
+    d.showModal();
+  });
+})();
+</script>
 </body>
 </html>
