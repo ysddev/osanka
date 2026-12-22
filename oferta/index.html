@@ -87,5 +87,40 @@ footer{width:min(100% - 2*var(--m),760px);margin:0 auto;padding:24px 0 48px;bord
 <p>Аннинская Ольга Алексеевна, плательщик налога на профессиональный доход ИНН 772478297430 E-mail: oanninskaya@gmail.com Телефон: +7 915 374-31-45</p>
 </main>
 <footer><span>© 2026 Аннинская Ольга Алексеевна (Ольга Смыслова), ИНН 772478297430</span><a href="../privacy/">Политика обработки персональных данных</a></footer>
+<!-- RedRitmo badge -->
+<style>
+.ysdb-wrap{display:flex;justify-content:center;padding:16px 12px;box-sizing:border-box;margin:0;background:transparent}
+a.ysdb{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:14px;max-width:100%;
+  padding:8px 8px 8px 20px;border-radius:999px;background:#fff;color:#1d1d1f;cursor:pointer;
+  font:400 15px/1.3 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:0;text-align:left;
+  box-shadow:0 2px 10px rgba(17,17,26,.10),0 0 0 1px rgba(17,17,26,.06);transition:box-shadow .2s,transform .2s;-webkit-tap-highlight-color:transparent}
+a.ysdb:hover{box-shadow:0 6px 20px rgba(17,17,26,.16),0 0 0 1px rgba(17,17,26,.06);transform:translateY(-1px)}
+a.ysdb:focus-visible{outline:2px solid #ef5a24;outline-offset:3px}
+.ysdb__t{display:inline;white-space:normal}
+.ysdb__q{font-weight:700;color:#1d1d1f;white-space:nowrap}
+.ysdb__s{white-space:nowrap;color:#1d1d1f}
+.ysdb__b{font-weight:700;color:#d8381c;white-space:nowrap}
+.ysdb__go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#ef5a24;transition:background .2s}
+a.ysdb:hover .ysdb__go{background:#d8381c}
+.ysdb__go svg{display:block;width:16px;height:16px}
+/* в углу экрана */
+.ysdb-wrap:has(> a.ysdb--float){padding:0}
+a.ysdb.ysdb--float{position:fixed;left:16px;bottom:16px;z-index:9990;max-width:calc(100vw - 32px)}
+@media (max-width:520px){
+  a.ysdb{gap:10px;padding:7px 7px 7px 16px;font-size:13px}
+  .ysdb__q{display:block}
+  .ysdb__go{width:32px;height:32px}
+  .ysdb__go svg{width:14px;height:14px}
+  a.ysdb.ysdb--float{left:10px;bottom:10px;max-width:calc(100vw - 20px)}
+}
+@media print{.ysdb-wrap,a.ysdb{display:none!important}}
+</style>
+<div class="ysdb-wrap">
+  <a class="ysdb" href="https://redritmo.com/?utm_source=client_site&amp;utm_medium=badge" target="_blank" rel="noopener" aria-label="Нравится этот сайт? Создадим и ваш — студия RedRitmo">
+    <span class="ysdb__t"><span class="ysdb__q">Нравится этот сайт?</span> <span class="ysdb__s">Создадим и ваш —</span> <span class="ysdb__b">RedRitmo</span></span>
+    <span class="ysdb__go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a>
+</div>
+
 </body>
 </html>
